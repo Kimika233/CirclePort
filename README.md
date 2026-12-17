@@ -1,6 +1,6 @@
 # CirclePort
 
-## [▶ ブラウザで開く · 直接使用 · Open CirclePort](https://1786958869shindou-ctrl.github.io/CirclePort/)
+## [▶ ブラウザで開く · 直接使用 · Open CirclePort](https://kimika233.github.io/CirclePort/)
 
 **スマホ・タブレット・PC 対応　·　无需下载或解压　·　No sign-in required**
 
@@ -12,7 +12,7 @@ CirclePort は、同人誌即売会で使えるレジ・在庫管理ツールで
 
 ### まずはデモでお試しください
 
-[CirclePort を開く](https://1786958869shindou-ctrl.github.io/CirclePort/) → 右上の **Language → 日本語** を選択。スマホやタブレットでは、普段使うブラウザで開いてブックマークすると次回もすぐに使えます。
+[CirclePort を開く](https://kimika233.github.io/CirclePort/) → 右上の **Language → 日本語** を選択。スマホやタブレットでは、普段使うブラウザで開いてブックマークすると次回もすぐに使えます。
 
 初回はデモ商品が表示されます。「レジ」で「星屑セット」を1点選び、5,000円を預かった場合の会計を試してみてください。販売価格は2,300円、お釣りは2,700円です。会計後に「履歴 → 取消」を選ぶと、セットに含まれる各商品の在庫が戻ります。
 
@@ -37,7 +37,7 @@ CirclePort 是为同人展摊位设计的收银和库存管理工具。单品和
 
 ### 先试卖一单
 
-[直接打开 CirclePort](https://1786958869shindou-ctrl.github.io/CirclePort/)，点击右上角 **Language → 简体中文**。手机、平板和电脑都可以直接用，建议收藏这个链接。**不需要下载仓库 ZIP，也不用解压。**
+[直接打开 CirclePort](https://kimika233.github.io/CirclePort/)，点击右上角 **Language → 简体中文**。手机、平板和电脑都可以直接用，建议收藏这个链接。**不需要下载仓库 ZIP，也不用解压。**
 
 首次打开时，在演示摊位点一次「星屑セット」。结账时选择现金，输入实收 5,000 日元。套装售价为 2,300 日元，应找零 2,700 日元。确认后进入「订单 → 撤销」，套装里的单品库存就会恢复。
 
@@ -62,7 +62,7 @@ CirclePort is a browser-based register and inventory tracker for artists selling
 
 ### Try a demo sale
 
-[Open CirclePort](https://1786958869shindou-ctrl.github.io/CirclePort/) and select **Language → English** in the upper right. Bookmark the link on your phone, tablet or computer. No ZIP download or installation is required.
+[Open CirclePort](https://kimika233.github.io/CirclePort/) and select **Language → English** in the upper right. Bookmark the link on your phone, tablet or computer. No ZIP download or installation is required.
 
 On your first visit, tap **星屑セット** once in the demo booth. At checkout, enter ¥5,000 in cash. The bundle costs ¥2,300, so the change is ¥2,700. Confirm the demo sale, then choose **Orders → Void** to return each item to stock.
 
