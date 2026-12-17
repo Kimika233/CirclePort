@@ -1,0 +1,8 @@
+*.json
+*.csv
+*.zip
+*.tar
+.openai/
+.env*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,381 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>CirclePort</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6fb;color:#202039;font:15px/1.5 system-ui,"Yu Gothic",sans-serif;--v:#6745e8;--l:#e6e5ef;--m:#73758b}button,input,select{font:inherit;color:inherit;border:1px solid var(--l);border-radius:11px;background:white;padding:10px 14px;min-width:0}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;transition:.14s}button:hover{background:#f0edff;color:var(--v)}button:disabled{opacity:.48;cursor:default}svg{vertical-align:middle;flex:none}header{background:white;border-bottom:1px solid var(--l)}header>div,main{max-width:1460px;margin:auto;padding:0 3.6%}header>div,.row,nav,.flex{display:flex;align-items:center;gap:11px}header>div,.row{justify-content:space-between}header>div{min-height:76px}.logo{font:bold 25px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:8px}nav{gap:4px}nav button,.ghost{background:none;border-color:transparent;padding:10px;color:var(--m)}nav button{padding:11px 17px}nav .on,.soft{color:var(--v);background:#f0edff;border-color:transparent}main{padding-top:28px;padding-bottom:80px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:26px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,aside,.panel{border-radius:18px;border:1px solid var(--l);background:white;box-shadow:0 3px 6px #22214a04}.card{display:block;padding:0;overflow:hidden;text-align:left;position:relative}.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px #36276810;background:white;border-color:#ad99fa}.art{height:clamp(130px,11.9vw,183px);display:grid;place-items:center;position:relative;overflow:hidden}.art svg{position:absolute;height:96%;width:100%;filter:drop-shadow(2px 6px 4px #21204129)}.art img{width:100%;height:100%;position:absolute;object-fit:contain}.info{padding:13px 16px 15px}.name{font-weight:680;font-size:16px;overflow-wrap:anywhere}.price{font:bold 20px Arial;color:var(--v)}.round{background:#f1eeff;color:var(--v);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}.tag{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:8px;background:#ffffffed;font-size:12px;font-weight:650}.warn{color:#a74a10;background:#fff1d9}.muted,small{color:var(--m);font-size:13px}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.6px}h2{font-size:19px}h3{font-size:16px}.top{margin-bottom:21px}.demo,.count{background:#eae6ff;color:#6043ce;border-radius:8px;padding:4px 9px;font-size:12px}.filters{display:flex;gap:8px;overflow:auto;margin-bottom:19px}.filters button{white-space:nowrap;border-radius:30px;padding:8px 17px;font-size:14px}.primary,.filters .on{background:var(--v);color:white;border-color:transparent}.primary:hover{background:#5232cf;color:white}.search{position:relative}.search svg{position:absolute;left:12px;top:12px;color:var(--m)}.search input{padding-left:40px;width:200px}aside{position:sticky;top:18px;align-self:start;padding:21px;display:flex;flex-direction:column;height:calc(100dvh - 134px);min-height:475px;max-height:850px}.lines{flex:1;overflow:auto;border-top:1px solid var(--l);margin:14px 0 0;min-height:125px}.empty{display:grid;justify-items:center;align-content:center;text-align:center;gap:8px;height:100%;padding:32px 0;color:var(--m)}.empty b{color:#53536b;font-size:16px}.foot{border-top:1px dashed #d7d5e7;padding-top:17px}.total{font-size:30px;letter-spacing:-1px}.wide{width:100%;margin-top:13px;padding:14px}.item{border-bottom:1px solid var(--l);padding:15px 0}.tiny{width:56px;height:61px;border-radius:10px;flex:none}.qty button{padding:4px 9px}.panel{padding:22px;margin-bottom:18px}.stack{display:grid;gap:12px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.bad{color:#c44549}.good{color:#12775e}.big{font-size:25px;display:block}.wrap{flex-wrap:wrap}dialog{border:none;width:min(460px,94%);padding:23px;border-radius:19px;color:inherit;box-shadow:0 18px 80px #17163d33}dialog::backdrop{background:#17153061}label{font-size:14px;display:grid;gap:5px;min-width:0}input,select{max-width:100%}form{margin-top:12px}#notice{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#25263b;color:white;padding:12px 22px;border-radius:14px;z-index:10;pointer-events:none}#notice:empty,.mobile{display:none}b,p,h3{overflow-wrap:anywhere}.stats{grid-template-columns:repeat(4,minmax(0,1fr));display:grid;gap:12px}
+@media(max-width:1090px){.layout{grid-template-columns:minmax(0,1fr) 310px;gap:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{padding:9px}.info{padding:11px}header>div,main{padding-inline:2.5%}}
+@media(max-width:820px){header>div{flex-wrap:wrap;padding-top:11px;gap:6px}nav{order:3;width:100%;padding-bottom:7px}nav button{flex:1;font-size:13px;gap:5px;padding:9px 3px}.layout{display:block}main{padding:18px 13px 105px}.mobile{display:flex}aside{display:none}aside.show{display:flex;position:fixed;inset:auto 0 0 0;height:86dvh;min-height:0;z-index:5;border-radius:22px 22px 0 0;box-shadow:0 -20vh 0 20vh #15113c55}.bar{position:fixed;bottom:13px;left:4%;width:92%;padding:16px 20px;box-shadow:0 7px 18px #37247040}.grid{gap:10px}.art:not(.tiny){height:clamp(115px,34vw,170px)}.top{flex-wrap:wrap;margin-bottom:14px}.search,.search input{width:100%}h1{font-size:22px}.name{font-size:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}.logo{font-size:21px}.filters button{padding:7px 13px}.tag{font-size:11px;left:6px;top:6px}.price{font-size:18px}.row{gap:7px}.flex{gap:7px}.total{font-size:25px}header select{padding:8px}.tiny{width:40px;height:50px}.item button{padding:6px}.cols{gap:8px}}
+.art.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:2px;background:white}.art.mosaic .art{height:100%;width:100%;border-radius:0}.mosaic.m3 .art:first-child{grid-row:span 2}.mosaic.m1{grid-template-columns:1fr}.extra,.settag{position:absolute;right:8px;background:#5433c9;color:white;padding:3px 8px;font-size:11px;border-radius:7px;letter-spacing:.6px}.extra{bottom:6px}.settag{top:10px}.pick{max-height:28dvh;overflow:auto}.pick .item{padding:6px 0}.part{width:75px;flex:none}.pick .tiny{height:40px;width:40px}#cover{width:34%}#cover .art{height:115px}#cover .mosaic .art{height:100%}#auto[hidden]{display:none}#preview{background:#f2efff;padding:10px;border-radius:9px}.filters{scrollbar-width:thin}.filters button{padding-inline:12px}.card .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .info{min-width:0}.pick .flex{min-width:0}.pick .flex div:last-child{min-width:0}
+.catbar,.cattools{display:flex;align-items:center;gap:6px}.catbar{margin-bottom:18px}.catbar .filters{position:relative;min-width:0;margin:0;scrollbar-width:thin}.cattools{flex:none;padding-left:7px;border-left:1px solid var(--l)}.cattools button{padding:0;width:37px;height:37px;border-radius:50%;color:var(--m)}.cattools button:first-child{color:var(--v)}.cattools button:last-child:hover{background:#ffeded;color:#b82c43}.layout>section{min-width:0}@media(max-width:580px){.catbar .filters{gap:5px;scrollbar-width:none}.catbar .filters button{padding:8px 11px}.cattools{gap:4px;padding-left:5px}}
+/* Responsive register and safe areas */
+body{padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);-webkit-text-size-adjust:100%}
+button,select{touch-action:manipulation}button{overflow-wrap:anywhere}input,select,button{min-height:42px}
+dialog{max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+dialog form,dialog form>*,.panel,.flex>div,.row>div,.layout>*,.lines,.info,.grid>*{min-width:0}
+.row,.flex,h1,.panel,.bar,small,.total{overflow-wrap:anywhere}
+.headnote{background:#f3f1fc;padding:12px;border-radius:12px;font-size:13px;line-height:1.65}
+.headnote p{margin-top:5px}.headnote b{display:block;color:#5538be}
+.cattools button{height:42px;width:42px}.catbar .filters{flex:0 1 auto}
+.catbar .filters button{flex:none}.qty button{min-width:38px;min-height:38px}
+.price,.big{overflow-wrap:anywhere}.round{flex-shrink:0}
+aside{height:calc(100vh - 132px);height:calc(100dvh - 132px);min-height:min(430px,94dvh);top:12px}
+.lines{overscroll-behavior:contain}.item .row{flex-wrap:wrap}.item .row>.qty{flex-wrap:nowrap}
+.item>.flex{min-width:0}.item>button{flex:none}
+body:has(dialog[open]),body:has(aside.show){overflow:hidden}
+@media(min-width:1350px){.layout{grid-template-columns:minmax(0,1fr) 366px}.grid{gap:18px}}
+@media(min-width:961px) and (max-width:1170px){.layout{grid-template-columns:minmax(0,1fr) 305px;gap:18px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.info{padding:11px}.name{font-size:15px}}
+@media(min-width:760px) and (max-width:960px) and (min-height:541px){
+ .layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .mobile{display:none}aside,aside.show{display:flex;position:sticky;inset:12px auto auto;box-shadow:none;border-radius:17px;padding:14px;max-height:960px;height:calc(100dvh - 158px)}
+ .top{flex-wrap:wrap}.search,.search input{width:100%}.top{gap:12px;margin-bottom:13px}
+ .tiny{width:40px;height:50px}.item.flex{gap:7px}.art:not(.tiny){height:146px}
+ aside .ghost{padding:5px;font-size:13px}aside h2{font-size:17px}aside .flex{gap:6px}
+}
+@media(max-width:960px){
+ header>div{flex-wrap:wrap;gap:5px;padding-block:8px}nav{order:3;width:100%;padding:0}nav button{flex:1;padding:8px 2px;font-size:14px;gap:6px}
+ .catbar .filters{scrollbar-width:none}.catbar{margin-bottom:14px}.top{flex-wrap:wrap}
+ input,select{font-size:16px}.tag,.settag{font-size:11px;padding:3px 6px;top:7px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:759px),(max-height:540px){
+ .layout{display:block}.mobile{display:flex}aside{display:none}
+ main{padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+ .bar{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(94%,620px);min-height:56px;padding:12px 16px;box-shadow:0 7px 18px #37247040}
+ aside.show{display:flex;position:fixed;inset:auto 0 0;margin:auto;width:min(100%,560px);height:min(86dvh,740px);min-height:0;z-index:5;border-radius:22px 22px 0 0;box-shadow:0 0 0 150vmax #19143663;padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
+ .show .lines{min-height:0}.show .empty{height:auto;padding:12px 0}.show .empty svg{max-height:14dvh}
+ #notice{bottom:calc(85px + env(safe-area-inset-bottom));width:max-content;max-width:90vw;text-align:center}
+ .item>.flex{gap:7px}.panel .row{flex-wrap:wrap}.panel>.item.row{flex-wrap:nowrap}
+}
+@media(min-width:560px) and (max-width:759px),(min-width:560px) and (max-height:540px){
+ .grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}.art:not(.tiny){height:140px}
+ .grid:has(.card:only-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:559px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art:not(.tiny){height:clamp(116px,34vw,165px)}
+ .top .flex.wrap{max-width:100%}.top .flex.wrap button{font-size:14px;padding:8px 11px}
+ .cattools button{width:39px;height:40px}.filters button{min-height:39px}
+ .panel>.item .tiny{width:39px}.big{font-size:clamp(18px,5vw,24px)}
+ .panel h2{font-size:17px}.panel>.item{font-size:14px}
+ dialog{padding:16px}dialog input,dialog select{padding:10px 8px}dialog .cols button{font-size:14px;padding:9px 6px}
+ .pick .item{font-size:13px}.pick .part{width:62px}
+ .show .ghost{padding:6px}.show h2{font-size:17px}
+ header .logo{font-size:20px}header select{font-size:14px;max-width:105px}
+ header button[title]{padding:9px}.bar span{flex:none}
+}
+@media(max-width:415px){
+ nav button{font-size:12px;gap:4px;flex-direction:column;padding:5px 0}
+ .panel{padding:12px}.stats{gap:8px}.info{padding:10px}.round{width:26px;height:26px}.price{font-size:16px}
+ aside.show{padding-inline:11px}.show .row,.show .flex{gap:5px}.show .tiny{width:34px}
+ .show .ghost{font-size:12px}.show h2{font-size:15px}.show .count{padding:3px 5px}
+ .show .foot>.row{flex-wrap:wrap}.show .item{font-size:14px}
+ .catbar .filters button{padding-inline:10px}.settag{right:4px;font-size:10px}.tag{left:4px;font-size:10px}
+}
+@media(max-width:360px){.logo svg{width:30px}header>div{padding-inline:6px}.logo{gap:4px}header .logo{font-size:18px}header select{max-width:93px}
+ .top .flex.wrap button{font-size:13px;padding-inline:7px}.show .tiny{display:none}.bar{font-size:14px}main{padding-inline:9px}
+ dialog .cols{grid-template-columns:1fr}.stats .panel{padding:10px}}
+@media(max-height:540px){
+ header>div{min-height:50px}.top{margin-bottom:9px}main{padding-top:10px}
+ aside.show{height:98dvh;padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+ .show .lines{margin-top:2px}.show .item{padding-block:6px}.show .foot{padding-top:0}.show .total{font-size:20px}.show .wide{padding:7px;margin-top:3px}
+ dialog{max-height:96dvh;padding:14px}.pick{max-height:48dvh}
+}
+@media(min-width:560px) and (max-height:540px){header>div{flex-wrap:nowrap;gap:8px}nav{order:0;gap:0}nav button{font-size:12px}nav svg{display:none}.logo{font-size:17px}.logo svg{width:28px}.search,.search input{width:190px}}
+@media(min-width:760px) and (min-height:541px){body:has(aside.show):not(:has(dialog[open])){overflow:auto}}
+.eventbar{display:flex;justify-content:space-between;gap:6px;align-items:center;margin:-12px 0 15px;border-bottom:1px solid var(--l);padding-bottom:10px}.eventbar button{padding:5px 10px;min-height:36px;font-size:14px}.eventbar .soft{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}.eventbar .flex{flex:none}aside{height:calc(100dvh - 182px)}.item button{flex-shrink:0}.item>div{min-width:0}.item .count{flex:none}
+@media(min-width:760px) and (max-width:960px) and (min-height:541px){aside,aside.show{height:calc(100dvh - 221px);min-height:305px}}
+@media(max-width:820px){.eventbar{margin:-6px 0 12px;padding-bottom:6px}.eventbar button{font-size:13px;padding:6px}.eventbar .flex{gap:2px}}
+@media(min-height:541px) and (max-height:650px) and (min-width:961px){aside{min-height:310px}.lines{min-height:0}.empty{padding-block:8px}.empty svg{max-height:70px}}
+</style>
+<header id="head"></header><main id="app"></main><dialog id="dlg"></dialog><div id="notice" role=status></div>
+<script>
+const $=s=>document.getElementById(s),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), icons={
+pos:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+box:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7 5l10 5',
+log:'M3 11a9 9 0 1 1 1 6M3 4v7h6M12 7v5l4 2',
+chart:'M4 20v-7M11 20V4M18 20V9',set:'M3 7h5m4 0h9M3 17h10m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+cart:'M2 3h3l3 13h11l3-9H6M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+find:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',plus:'M12 5v14M5 12h14',x:'M5 5l14 14M5 19L19 5',arrow:'M3 12h18m-7-7 7 7-7 7',trash:'M3 6h18M9 5V3h6v2M6 6l1 15h10l1-15M10 10v7M14 10v7'}
+const ic=(i,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'
+let L=0,page=0,cat=0,query='',cart={},db,shown=false
+const t=s=>s.split('|')[L]||s.split('|')[0],tabs=['收银|レジ|Register','商品|商品|Products','订单|履歴|Orders','结算|精算|Payouts'],cats=['全部|すべて|All','同人志|同人誌|Books','立牌|アクスタ|Stands','徽章|缶バッジ|Pins','挂件|キーホルダー|Charms','其他|その他|Other']
+const b=(s,a,c='',i='')=>'<button type=button class="'+c+'" onclick="'+a+'">'+(i?ic(i):'')+t(s)+'</button>',row=(a,c='',k='')=>'<div class="row '+k+'">'+a+c+'</div>',cash=(n,u=db.unit)=>'¥'+n.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:u=='JPY'?0:2}),num=x=>Math.round(x*100)/100
+function blank(){return {name:'CirclePort',unit:'JPY',rate:20,items:[],orders:[],demo:false}}
+function demo(){let d=blank();d.demo=true;d.name='星屑商店';d.items=['星屑航海日誌','もちうさ','夜空のミルク','喫茶ねこ','夏色ラムネ','月の配達員','桜もち','星のキャンディ','午前二時の海'].map((name,id)=>({name,id,art:id,cat:[1,2,3,4,1,2,3,4,1][id],owner:id%2?'Mochi':'Sora',price:[1200,1500,400,700,1000,1600,400,600,900][id],cost:[350,440,80,160,310,500,90,120,210][id],stock:[24,12,35,5,18,9,30,16,22][id]}));d.items.unshift({name:'星屑セット',id:9,cat:6,art:-1,owner:'Sora',cost:740,stock:0,price:2300,parts:[{id:0,n:1},{id:2,n:1},{id:4,n:1}]});return d}
+const key='circleport-v1'
+let timer;function toast(s){$('notice').textContent=t(s);clearTimeout(timer);timer=setTimeout(()=>$('notice').textContent='',2900)}
+function singleArt(p,tiny=false){
+let i=p.art,bg=['#dce5ff','#ffe3ee','#e5dfff','#ffebce','#d7f4f0','#e2e7ff','#ffe3e4','#e8dcff','#dce6fa'][i]||'#eeeefa',pink=[1,6].includes(i),ink=pink?'#a44564':'#353066',accent=pink?'#ff8eae':i==3?'#f89d47':'#9583ff'
+let star='<path d="M0 -8 Q1 -1 7 0 Q1 1 0 8 Q-1 1 -7 0 Q-1 -1 0 -8" fill="#ffe492"/>'
+let face='<g stroke="'+ink+'" stroke-width="2.6" stroke-linejoin="round" fill="#fff9f0">'+(pink?'<path d="M-22 -15Q-40 -58 -23 -58Q-13 -59 -7 -22H5Q10 -62 23 -58Q39 -54 20 -14"/><path d="M-23 -47l6 21M21 -46l-6 19" stroke="#ffb2c6" stroke-width="6" stroke-linecap="round"/>':'')+'<path d="M-32 0 Q-37 -36 -27 -29L-13 -21Q0 -25 13 -21L28 -29Q35 -33 32 0 Q37 25 0 25 Q-37 25 -32 0" '+(pink?'transform="translate(0 2)"':'')+'/>'+(pink?'<ellipse cy="-8" rx="31" ry="17" stroke="none"/>':'<path d="M-28 -23l10 6-9 4M28 -23l-10 6 9 4" stroke="none" fill="'+accent+'"/>')+'<path d="M-12 -2v5M12 -2v5" stroke-width="5" stroke-linecap="round"/><path d="M-5 6q3 5 5 0q2 5 5 0" fill="none" stroke-width="1.6"/><path d="M-23 7h6M17 7h6" stroke="#ffa6ac" stroke-width="5" stroke-linecap="round"/></g>'
+let body='<g transform="translate(0 4) scale(.93)"><ellipse cy="31" rx="24" ry="25" fill="'+accent+'" stroke="'+ink+'" stroke-width="3"/><ellipse cy="38" rx="14" ry="13" fill="white"/>'+face+'<path d="M0 28l-12 -6v13l12 -5 12 5V22z" fill="'+ink+'"/>'+star.replace('M0','M0').replace('<path','<path transform="translate(0 39)"')+'</g>'
+let pic=''
+if(p.cat==1){let sea=i==4,sky=sea?'#469dcc':i==8?'#262744':'#444496'
+pic='<g transform="rotate(-10)"><rect x="-46" y="-58" width="94" height="124" rx="2" fill="#fafaff" stroke="#9c9cbf"/><rect x="-48" y="-63" width="94" height="125" fill="'+sky+'"/><circle cx="16" cy="-12" r="23" fill="#ffedbe"/><path d="M-48 19Q-31 -5 -8 14T46 4V62H-48" fill="'+(sea?'#a1ebdd':'#9990e8')+'"/><path d="M-48 30Q-21 9 3 26T46 19V62H-48" fill="'+(sea?'#3388a2':'#6862bd')+'"/><path d="M-48 49L-27 35 -9 42 19 24 46 45V62H-48" fill="'+(sea?'#205b70':'#23245c')+'"/><path d="M-20 35V4L-4 27H-35L-20 8M-39 30h40l-10 7h-23" fill="#fff8db" stroke="#fff8db"/><text x="0" y="-40" fill="white" font-size="12" text-anchor="middle" font-family="Georgia" letter-spacing="2">'+(sea?'SUMMER':i==8?'02:00':'STELLA')+'</text><text y="55" fill="white" font-size="5" letter-spacing="2" text-anchor="middle">CIRCLE  PRESS</text><path d="M-44 -63V62" stroke="#ffffff55" stroke-width="2"/>'+[-34,-8,31,7].map((x,j)=>'<g transform="translate('+x+' '+[-25,-15,13,-31][j]+') scale(.55)">'+star+'</g>').join('')+'</g>'}
+else if(p.cat==2)pic='<ellipse cy="55" rx="50" ry="10" fill="'+accent+'" stroke="#fff" stroke-width="3"/><ellipse cy="53" rx="45" ry="7" fill="#ffffff88"/>'+body+'<g transform="translate(-41 12)">'+star+'</g><g transform="translate(39 -25)">'+star+'</g>'
+else if(p.cat==3)pic='<g transform="rotate(9)"><circle r="54" fill="'+ink+'"/><circle r="51" fill="'+accent+'" stroke="white" stroke-width="3"/><circle r="46" fill="none" stroke="#fff8e7" stroke-dasharray="2 4" stroke-width="2"/><g transform="translate(0 '+(pink?10:0)+') scale(.88)">'+face+'</g><path d="M-42 -16Q-20 -56 25 -38" fill="none" stroke="#ffffff78" stroke-width="5" stroke-linecap="round"/><g transform="translate(33 -12)">'+star+'</g></g>'
+else if(i>=0)pic='<g transform="rotate(12)"><circle cy="-49" r="17" fill="none" stroke="#857969" stroke-width="5"/><circle cy="-50" r="17" fill="none" stroke="#fff4cc" stroke-width="3"/><ellipse cy="-31" rx="5" ry="9" stroke="#bba477" fill="none" stroke-width="4"/><g transform="translate(0 16) scale(.95)"><path d="M0 -45L19 -26 45 -26 39 5 45 30 17 34 0 51 -22 35 -46 28 -39 1 -44 -26 -18 -26Z" fill="'+accent+'" stroke="white" stroke-width="5"/>'+face+'</g></g>'
+return '<div class="art '+(tiny?'tiny':'')+'" style="background:'+bg+'">'+(p.img?'<img alt="" src="'+esc(p.img)+'">':i>=0?'<svg viewBox="-100 -75 200 150">'+pic+'</svg>':ic('box',40))+'</div>'}
+
+const products=()=>db.items.filter(p=>cart[p.id]),amount=()=>products().reduce((s,p)=>num(s+p.price*cart[p.id]),0),count=()=>products().reduce((s,p)=>s+cart[p.id],0)
+const close='关闭|閉じる|Close',save='保存|保存|Save',stock='库存|在庫|Stock',add='新增商品|商品追加|Add product',pay='结账|お会計|Checkout',clear='清空|クリア|Clear',edit='编辑|編集|Edit',sum='合计|合計|Total',empty='暂无记录|記録なし|No entries',money='现金|現金|Cash',digital='电子支付|電子決済|Digital',del='删除|削除|Delete',settings='摊位设置|設定|Settings',price='售价|販売価格|Price',creator='归属成员|出品者|Owner',cost='单件成本|仕入・製造単価|Unit cost',qty='数量|数量|Qty'
+function go(i){page=i;cat=0;query='';shown=false;render();scrollTo(0,0)}
+function render(){document.documentElement.lang=['zh','ja','en'][L];
+$('head').innerHTML='<div><div class="logo"><svg width="37" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#6745e8"/><path d="M28 14a10 10 0 1 0 0 12" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M26 12Q25 20 17 20Q25 20 26 28Q27 20 35 20Q27 20 26 12" fill="#ffe48e"/></svg>CirclePort</div><nav>'+tabs.map((x,i)=>b(x,'go('+i+')',page==i?'on':'',['pos','box','log','chart'][i])).join('')+'</nav><div class="flex"><select aria-label="Language" onchange="L=+this.value;try{localStorage.setItem(key+\'lang\',L)}catch{};render()">'+['简体中文','日本語','English'].map((x,i)=>'<option value="'+i+'" '+(L===i?'selected':'')+'>'+x+'</option>').join('')+'</select><button aria-label="'+t(settings)+'" title="'+t(settings)+'" onclick="setup()">'+ic('set')+'</button></div></div>'
+let title='<div class="flex wrap"><h1>'+(!page?esc(db.name):t(tabs[page]))+'</h1>'+(db.demo?b('演示摊位|デモ|Demo','setup()','demo'):'')+'<small>'+db.unit+'</small></div>'
+let search='<div class="search">'+ic('find')+'<input placeholder="'+t('搜索商品|商品を検索|Find product')+'" value="'+esc(query)+'" oninput="query=this.value;list()"></div>'
+let filter=categoryBar()
+$('app').innerHTML=page===0?'<div class="layout"><section>'+row(title,search,'top')+filter+'<div class="grid" id="list"></div></section><div id="bag"></div></div>':row(title,page==1?'<div class="flex wrap">'+b(newSet,'setEditor()','soft','plus')+b(add,'editor()','primary','plus')+'</div>':b('CSV ↓','csv()'),'top wrap')+(page==1?search+'<br>'+filter+'<div id="list" class="panel"></div>':page==2?historyView():report())
+$('app').insertAdjacentHTML('afterbegin',eventBar());if(page<2){list();const a=document.querySelector('.filters'),el=a.querySelector('.on');if(el)a.scrollLeft=el.offsetLeft-(a.clientWidth-el.offsetWidth)/2;}if(!page)bag()
+}
+function list(){$('list').innerHTML=db.items.filter(p=>(!cat||p.cat===cat)&&(p.name+' '+p.owner).toLowerCase().includes(query.trim().toLowerCase())).map(p=>{
+let n=left(p,holds())
+return page?row('<div class="flex">'+art(p,true)+'<div><b>'+esc(p.name)+'</b><div class="muted">'+esc(p.owner)+' · '+cash(p.price)+' · '+t(p.parts?available:stock)+' '+left(p)+(p.parts?'<br>'+esc(desc(p)):'')+'</div></div></div>',b(edit,(p.parts?'setEditor(':'editor(')+p.id+')'),'item'):'<button class="card" onclick="step('+p.id+',1)" '+(n<=0?'disabled':'')+'>'+art(p)+(p.parts?'<span class="settag">SET</span>':'')+'<span class="tag '+(n<=5?'warn':'')+'">'+(n?t(p.parts?available:stock)+' '+n:left(p)?t('已选完|選択済み|In cart'):t('售罄|完売|Sold out'))+'</span><div class="info"><div class="name">'+esc(p.name)+'</div>'+row('<span class="price">'+cash(p.price)+'</span>','<span class="round">'+(cart[p.id]?'×'+cart[p.id]:ic('plus'))+'</span>')+'</div></button>'}).join('')||'<div class="empty">'+t('没有匹配的商品|該当商品なし|No products')+b(add,'editor()','soft','plus')+'</div>'}
+const setLabel='套装|セット|Sets',newSet='新增套装|セット追加|New set',available='可售|販売可能|Available'
+cats.push(setLabel)
+const categories=(d=db)=>d.categories??[1,2,3,4].map(id=>({id}))
+const titleOf=x=>x.id<7?t(cats[x.id]):x.name
+const choices=()=>[...categories(),{id:5}]
+const optionList=(arr,i)=>arr.map(x=>'<option value="'+x.id+'" '+(i===x.id?'selected':'')+'>'+esc(titleOf(x))+'</option>').join('')
+const addCat='新增分类|カテゴリ追加|Add category',removeCat='删除分类|カテゴリ削除|Delete category'
+function categoryBar(){
+ return '<div class="catbar"><div class="filters">'+[{id:0},{id:6},...choices()].map(x=>b(esc(titleOf(x)),'cat='+x.id+';render()',cat===x.id?'on':'')).join('')+'</div><div class="cattools"><button type=button class="soft" aria-label="'+t(addCat)+'" title="'+t(addCat)+'" onclick="createCategory()">'+ic('plus')+'</button><button type=button aria-label="'+t(removeCat)+'" title="'+t(removeCat)+'" onclick="deleteCategory()" '+(categories().length?'':'disabled')+'>'+ic('trash')+'</button></div></div>'
+}
+function createCategory(){
+ modal(addCat,field('分类名称|カテゴリ名|Category name','categoryName','')+'<small class="bad" id="catError" role="alert"></small>',async()=>{
+ const name=val('categoryName'),norm=s=>s.normalize('NFKC').toLowerCase()
+ if(!name||name.includes('|'))return $('catError').textContent=t('请填写有效名称|有効な名前を入力してください|Enter a valid name')
+ if([{id:0},{id:6},...choices()].some(x=>(x.id<7?cats[x.id].split('|'):[x.name]).some(n=>norm(n)===norm(name))))return $('catError').textContent=t('该分类已存在|同名のカテゴリがあります|Category already exists')
+ const id=Date.now()
+ if(await apply({...db,categories:[...categories(),{id,name}]})){cat=id;query='';$('dlg').close();render()}
+ })
+ $('categoryName').maxLength=20;$('categoryName').focus()
+}
+function deleteCategory(){
+ modal(removeCat,'<label>'+t('选择要删除的分类|削除するカテゴリ|Category to delete')+'<select id="catRemove">'+optionList(categories(),cat)+'</select></label><p id="catNote"></p><small>'+t('商品、库存和订单都会保留。|商品・在庫・注文は保持されます。|Products, stock and order history will be preserved.')+'</small>',async()=>{
+ const id=+val('catRemove'),d=structuredClone(db)
+ d.categories=categories().filter(x=>x.id!==id)
+ for(const p of d.items)if(p.cat===id)p.cat=5
+ if(await apply(d)){if(cat===id)cat=5;$('dlg').close();render()}
+ },'确认删除|削除する|Confirm deletion')
+ const refresh=()=>{$('catNote').textContent=db.items.filter(p=>p.cat===+val('catRemove')).length+t(' 件商品将移至「其他」。| 点の商品を「その他」に移動します。| product(s) will move to Other.')}
+ $('catRemove').onchange=refresh;refresh()
+}
+function validCats(d){
+ const a=categories(d)
+ return Array.isArray(a)&&new Set(a.map(x=>x.id)).size===a.length&&a.every(x=>Number.isSafeInteger(x.id)&&x.id>0&&(x.id<5||x.id>6&&typeof x.name==='string'&&x.name.trim()&&!x.name.includes('|')))&&d.items.every(p=>p.cat===5||p.cat===6||a.some(x=>x.id===p.cat))
+}
+const byId=id=>db.items.find(p=>p.id===id)
+const partsOf=p=>p.parts||[{id:p.id,n:1}]
+function demand(lines){
+ const m=new Map()
+ for(const p of lines)for(const {id,n} of partsOf(p))m.set(id,(m.get(id)||0)+p.q*n)
+ return m
+}
+function holds(){return demand(products().map(p=>({...p,q:cart[p.id]})))}
+function left(p,reserved=new Map()){
+ return Math.max(0,Math.min(...partsOf(p).map(({id,n})=>Math.floor((byId(id).stock-(reserved.get(id)||0))/n))))
+}
+function setCost(p){return p.parts?num(p.parts.reduce((s,x)=>s+byId(x.id).cost*x.n,0)):p.cost}
+function desc(p){return p.parts?p.parts.map(x=>(x.name||byId(x.id).name)+' × '+x.n).join(' / '):''}
+function fit(){for(const [id,q] of holds())if(q>byId(id).stock){cart={};toast('库存变化，已清空购物车|在庫変更のためカートを空にしました|Stock changed. Cart cleared.');break}}
+function step(id,d){
+ if(d>0&&!left(byId(id),holds()))return
+ cart[id]=Math.max(0,(cart[id]||0)+d);list();bag()
+}
+function art(p,tiny=false){
+ if(!p.parts||p.img)return singleArt(p,tiny)
+ const a=p.parts.slice(0,4),k=a.length
+ return '<div class="art mosaic m'+k+(tiny?' tiny':'')+'">'+a.map(x=>singleArt(byId(x.id))).join('')+(p.parts.length>4?'<span class="extra">+'+(p.parts.length-4)+'</span>':'')+'</div>'
+}
+let draft
+function setEditor(id){
+ const list=db.items.filter(x=>!x.parts)
+ if(!list.length)return alert(t('请先添加单品|先に商品を追加してください|Add individual products first'))
+ const p=byId(id)||{name:'',owner:list[0].owner,price:'',parts:[],art:-1,cat:6,stock:0,id:Date.now()}
+ draft=structuredClone(p)
+ const locked=db.orders.some(o=>o.items.some(x=>x.id===id))
+ modal(id==null?newSet:'编辑套装|セット編集|Edit set',
+ '<div class="flex"><div id="cover"></div><div style="flex:1" class="stack">'+field('套装名|セット名|Set name','sn',p.name)+'<label>'+t('自定义封面|表紙画像|Custom cover')+'<input id="photo" type=file accept="image/*"></label></div></div>'+
+ '<div id="auto">'+b('恢复自动拼图|自動合成に戻す|Use collage','autoCover()','soft')+'</div>'+
+ '<div class="cols">'+field('套装价|セット価格|Set price','sp',p.price,'number',db.unit==='JPY'?1:.01,db.unit==='JPY'?1:.01)+field(creator,'so',p.owner)+'</div>'+
+ '<small>'+t('整套销售额计入上述成员，成本按单品合计。|売上は指定の出品者に計上し、原価は合算します。|Sales go to this owner. Costs combine all items.')+'</small>'+
+ '<div><b>'+t('每套包含的数量|1セットあたりの点数|Units per set')+'</b><div class="pick">'+list.map(x=>row('<div class="flex">'+art(x,true)+'<div><b>'+esc(x.name)+'</b><div class="muted">'+cash(x.price)+' · '+t(stock)+' '+x.stock+'</div></div></div>','<input aria-label="'+esc(x.name)+'" class="part" type=number min=0 max=9999 step=1 data-id="'+x.id+'" value="'+(p.parts.find(a=>a.id===x.id)?.n||0)+'" onfocus="this.select()" oninput="updateSet()">','item')).join('')+'</div></div><div id="preview"></div>'+(id!=null&&!locked?b(del,'removeP('+id+')','bad'):''),
+ async()=>{
+ updateSet()
+ if(draft.parts.reduce((s,x)=>s+x.n,0)<2)return alert(t('请至少选择两件商品|商品を合計2点以上選択してください|Choose at least two units'))
+ const o={...draft,name:val('sn'),owner:val('so'),price:+val('sp'),cost:setCost(draft)}
+ let d=structuredClone(db)
+ if(id==null)d.items.unshift(o);else d.items[d.items.findIndex(i=>i.id===id)]=o
+ if(await apply(d)){delete cart[id];fit();$('dlg').close();go(page)}
+ })
+ const active=draft
+ $('photo').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return
+ const submit=$('dlg').querySelector('form > button:last-child');submit.disabled=true
+ try{let im=await createImageBitmap(f),c=document.createElement('canvas'),k=Math.min(1,720/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(active===draft&&e.target.isConnected&&e.target.files[0]===f){draft.img=c.toDataURL('image/webp',.82);updateSet()}}catch{alert('Image error')}finally{submit.disabled=false}
+ }
+ updateSet()
+}
+function autoCover(){delete draft.img;$('photo').value='';updateSet()}
+function updateSet(){
+ draft.parts=[...document.querySelectorAll('.part')].filter(x=>+x.value>0&&x.validity.valid).map(x=>({id:+x.dataset.id,n:+x.value}))
+ $('cover').innerHTML=draft.parts.length||draft.img?art(draft):singleArt({art:-1})
+ $('auto').hidden=!draft.img
+ $('preview').innerHTML=row(t('单买合计|単品合計|Regular total')+' '+cash(draft.parts.reduce((s,x)=>s+byId(x.id).price*x.n,0)),'<b>'+t(available)+' '+(draft.parts.length?left(draft):0)+'</b>')
+}
+function validParts(d,p){
+ if(!p.parts)return p.cat!==6
+ return p.cat===6&&Array.isArray(p.parts)&&p.parts.length>0&&new Set(p.parts.map(x=>x.id)).size===p.parts.length&&p.parts.every(x=>Number.isInteger(x.n)&&x.n>0&&x.n<=9999&&d.items.some(y=>!y.parts&&y.id===x.id))
+}
+function bag(){
+let el=$('bag'),old=el.querySelector('.lines')?.scrollTop||0
+el.innerHTML='<aside class="'+(shown?'show':'')+'">'+row('<div class="flex">'+ic('cart',23)+'<h2>'+t('当前订单|カート|Current order')+'</h2><span class="count">'+count()+'</span></div>','<div class="flex">'+b(clear,'cart={};bag();list()','ghost','trash')+b('','shown=false;bag()','mobile','x')+'</div>')+'<div class="lines">'+(count()?products().map(p=>'<div class="item flex">'+art(p,true)+'<div style="flex:1">'+row('<b>'+esc(p.name)+'</b>','<b>'+cash(p.price*cart[p.id])+'</b>')+row('<small>'+cash(p.price)+(p.parts?'<br>'+esc(desc(p)):'')+'</small>','<div class="flex qty">'+b('−','step('+p.id+',-1)')+cart[p.id]+b('+','step('+p.id+',1)')+'</div>')+'</div></div>').join(''):'<div class="empty"><svg width="116" height="104" viewBox="0 0 116 104"><circle cx="58" cy="50" r="46" fill="#f5f2ff"/><g transform="rotate(-8 56 60)" stroke="#947cea" stroke-width="2.6" stroke-linejoin="round"><path d="M32 36h51l7 48H24Z" fill="#dfd7ff"/><path d="M45 43Q44 12 58 15Q72 13 70 43" fill="none"/><path d="M48 57v5m18-5v5m-13 4q4 5 9 0" stroke-linecap="round" fill="none"/></g><path d="M94 15l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#f6c450"/><circle cx="15" cy="60" r="4" fill="#b9a3ff"/></svg><b>'+t('还没有商品|カートは空です|Your cart is empty')+'</b>'+t('点击商品加入订单|商品をタップして追加|Tap a product to add it')+'</div>')+'</div><div class="foot">'+row(t(sum)+' · '+count()+' '+t('件|点|items'),'<b class="total">'+cash(amount())+'</b>')+'<button class="primary wide" '+(!count()?'disabled':'')+' onclick="checkout()">'+t(pay)+ic('arrow')+'</button></div></aside><button class="row mobile bar primary" onclick="shown=true;bag()">'+ic('cart')+count()+' · '+cash(amount())+'<span>'+t('查看订单|カートを見る|View order')+' →</span></button>'
+el.querySelector('.lines').scrollTop=old}
+function modal(title,body,fn,ok=save){$('dlg').innerHTML=row('<h2>'+t(title)+'</h2>',b('','dlg.close()','ghost','x'))+'<form class="stack">'+body+(fn?'<button class="primary wide">'+t(ok)+'</button>':'')+'</form>'; $('dlg').querySelector('form').onsubmit=e=>{e.preventDefault();if(fn)fn()};if(!$('dlg').open)$('dlg').showModal()}
+function field(s,id,v,type='text',min=0,step='0.01'){return '<label>'+t(s)+'<input required maxlength="50" id="'+id+'" type="'+type+'" value="'+esc(v)+'" '+(type=='number'?'min="'+min+'" max="999999999" step="'+step+'"':'pattern=".*\\S.*"')+'></label>'}
+const val=id=>$(id).value.trim()
+function checkout(){
+if(!count())return
+modal(pay,row(t(sum),'<b class="total">'+cash(amount())+'</b>')+'<select id="method"><option value="0">'+t(money)+'</option><option value="1">'+t(digital)+'</option></select><div id="cashBox" class="stack">'+field('实收金额|お預かり|Tendered','paid',amount(),'number',amount(),db.unit=='JPY'?1:.01)+'<div class="flex wrap">'+[...new Set([amount(),...[1,5,10].map(n=>n*(db.unit=='JPY'?1000:10)).filter(n=>n>amount())])].map(v=>b(cash(v),'fillPaid('+v+')','soft')).join('')+'</div><div id="change"></div></div><small>'+t('仅记录交易，请确认已实际收款。|決済機能はありません。入金をご確認ください。|Records only. Collect payment separately.')+'</small>',async()=>{
+let d=structuredClone(db),items=products().map(p=>{let {img,...rest}=p;return {...rest,cost:setCost(p),parts:p.parts?.map(x=>({...x,name:byId(x.id).name})),q:cart[p.id]}})
+for(let [id,q] of demand(items)){let p=d.items.find(x=>x.id===id);if(!p||p.stock<q)return alert(t('库存不足|在庫不足|Insufficient stock'));p.stock-=q}
+let method=+val('method'),total=amount(),paid=method?total:+val('paid')
+d.orders.unshift({time:Date.now(),items,method,total,paid})
+if(await apply(d)){cart={};shown=false;$('dlg').close();render();toast(method?'已记录|記録しました|Recorded':t('找零|お釣り|Change')+' '+cash(num(paid-total)))}},'确认已收款|入金を確認|Confirm payment')
+$('paid').oninput=change;$('paid').onfocus=()=> $('paid').select();$('method').onchange=()=>{$('paid').disabled=!!+val('method');$('cashBox').style.display=+val('method')?'none':'grid'};change()}
+function fillPaid(n){$('paid').value=n;change()}
+function change(){let n=num(+val('paid')-amount());$('change').innerHTML=row(t(n<0?'还差|不足|Short':'找零|お釣り|Change'),'<b class="big '+(n<0?'bad':'good')+'">'+cash(Math.abs(n))+'</b>')}
+function editor(id){
+let p=db.items.find(x=>x.id===id)||{name:'',cat:cat&&cat!==6?cat:choices()[0].id,owner:'',stock:1,price:0,cost:0,id:Date.now(),art:-1}
+let locked=db.items.some(p=>p.parts?.some(x=>x.id===id))||db.orders.some(o=>o.items.some(i=>i.id===id||i.parts?.some(x=>x.id===id)))
+let unit=db.unit=='JPY'?1:.01
+modal(id==null?add:edit,field('商品名|商品名|Product','pn',p.name)+'<div class="cols"><label>'+t('分类|分類|Category')+'<select id="pc">'+optionList(choices(),p.cat)+'</select></label>'+field(creator,'po',p.owner)+field(price+'','pp',p.price,'number',unit,unit)+field(cost,'pk',p.cost,'number')+field(stock,'ps',p.stock,'number',0,1)+'<label>'+t('图片|画像|Image')+'<input type=file id="pi" accept="image/*"></label></div>'+(id!=null&&!locked?b(del,'removeP('+id+')','bad'):'')+'<small>'+db.unit+' · '+t('仅影响后续订单|変更は次回の注文から適用|Changes apply to future orders')+'</small>',async()=>{
+let o={...p,name:val('pn'),owner:val('po'),cat:+val('pc'),stock:+val('ps'),price:+val('pp'),cost:+val('pk')}
+let file=$('pi').files[0];if(file)try{let im=await createImageBitmap(file),c=document.createElement('canvas'),k=Math.min(1,500/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);o.img=c.toDataURL('image/webp',.78)}catch{return alert('Image error')}
+let d=structuredClone(db);if(id==null)d.items.push(o);else d.items[d.items.findIndex(i=>i.id==id)]=o
+if(await apply(d)){delete cart[id];fit();$('dlg').close();go(page)}})}
+async function removeP(id){if(confirm(t(del)+'?')&&await apply({...db,items:db.items.filter(i=>i.id!=id)})){delete cart[id];$('dlg').close();render()}}
+
+function historyView(){return db.orders.map((o,i)=>'<section class="panel stack">'+row('<b>#'+(db.orders.length-i)+' · '+new Date(o.time).toLocaleString()+'</b>',o.void?'<span class="bad">'+t('已撤销|取消済|Voided')+'</span>':b('撤销|取消|Void','undo('+i+')','bad'))+o.items.map(p=>row(esc(p.name)+' × '+p.q+(p.parts?'<small>'+esc(desc(p))+'</small>':''),cash(num(p.q*p.price)))).join('')+row('<small>'+t(o.method?digital:money)+' · '+cash(o.paid)+' − '+cash(num(o.paid-o.total))+'</small>','<b>'+cash(o.total)+'</b>')+'</section>').join('')||'<div class="empty">'+t(empty)+'</div>'}
+async function undo(i){let d=structuredClone(db),o=d.orders[i];if(o.void||!confirm(t('撤销该订单并恢复库存？|取消して在庫を戻しますか？|Void sale and restore stock?')))return;o.void=true;for(const [id,q] of demand(o.items))d.items.find(x=>x.id===id).stock+=q;if(await apply(d))render()}
+const revenue='销售额|売上|Sales',profit='毛利|粗利|Gross profit',sold='已售|販売数|Sold',cogs='已售成本|売上原価|Cost of sales',fx='汇率 · 1 CNY = ? JPY|為替 · 1 CNY = ? JPY|Rate · 1 CNY = ? JPY'
+function report(){
+let map=new Map(),total=0,n=0,c=0,cs=0,other=db.unit=='JPY'?'CNY':'JPY'
+for(let o of db.orders.filter(x=>!x.void)){total+=o.total;if(!o.method)cs+=o.total;for(let p of o.items){let a=map.get(p.owner)||[0,0,0];a[0]+=p.q;a[1]+=p.price*p.q;a[2]+=p.cost*p.q;map.set(p.owner,a);n+=p.q;c+=p.cost*p.q}}
+return '<div class="stats">'+[revenue,sold,cogs,profit].map((s,i)=>'<div class="panel"><small>'+t(s)+'</small><b class="big">'+(i===1?n:cash(num([total,n,c,total-c][i])))+'</b></div>').join('')+'</div><div class="panel stack">'+row(t(money),cash(num(cs)))+row(t(digital),cash(num(total-cs)))+'</div><div class="panel stack">'+row('<h2>'+t('成员分账|出品者別の精算|By creator')+'</h2>',b('1 CNY = '+db.rate+' JPY','setup()','soft'))+'<p class="muted">'+t('按销售时的商品归属汇总。换算仅为销售额估算，未扣除摊位费、手续费等。汇率请手动设置。|販売時の出品者別に集計。換算額は経費控除前の売上目安です。為替は手動設定です。|Sales by owner at checkout, before fees. Set the conversion rate manually.')+'</p>'+([...map].map(([k,a])=>'<div class="item">'+row('<b>'+esc(k)+' · '+a[0]+'</b>','<b>'+cash(num(a[1]))+' ≈ '+other+' '+num(a[1]*(other=='JPY'?db.rate:1/db.rate))+'</b>')+'<small>'+t(cogs)+' '+cash(num(a[2]))+' · '+t(profit)+' '+cash(num(a[1]-a[2]))+'</small></div>').join('')||t(empty))+'</div>'}
+function download(name,data,mime){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download='CirclePort-'+Date.now()+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function csv(){let rows=[['Event','Order','ISO time','Status','Payment','Currency','Product','Owner','Qty','Unit price','Unit cost','Sales','COGS','Gross profit','JPY per CNY','Contents per set']]
+db.orders.forEach((o,i)=>o.items.forEach(p=>rows.push([db.event,db.orders.length-i,new Date(o.time).toISOString(),o.void?'void':'paid',o.method?'digital':'cash',db.unit,p.name,p.owner,p.q,p.price,p.cost,...[p.price,p.cost,p.price-p.cost].map(x=>o.void?0:num(x*p.q)),db.rate,desc(p)])))
+download('.csv','\ufeff'+rows.map(r=>r.map(x=>'"'+(typeof x=='string'&&/^[=+@-]/.test(x)?"'":'')+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv')}
+function offline(){let doc=document.documentElement.cloneNode(true);for(let id of ['app','head','dlg','notice'])doc.querySelector('#'+id).replaceChildren();doc.querySelector('dialog').removeAttribute('open');download('.html','<!doctype html>'+doc.outerHTML,'text/html;charset=utf-8')}
+function storageNote(){
+ const status=readFailed?t('无法读取本机数据|読み込み失敗|Unable to read storage'):db.savedAt?t('本机保存时间|端末保存日時|Last saved here')+' · '+new Date(db.savedAt).toLocaleString(['zh-CN','ja-JP','en-US'][L]):t('保存在本机浏览器|このブラウザに保存|Stored in this browser')
+ return '<div class="headnote"><b>IndexedDB · '+status+'</b>'+t('商品、库存和已确认订单自动保存。仅限此浏览器，不跨设备同步。|商品・在庫・確定した注文を自動保存します。他の端末には同期されません。|Products, stock and confirmed orders save locally. No device sync.')+'<p>'+t('每场展会结束后下载 JSON 完整备份。换设备时导入 JSON。CSV 仅供对账。|イベント終了時に JSON でバックアップし、端末変更時は JSON で復元してください。CSV は集計用です。|Download a full JSON backup after each event. Restore it on a new device. CSV is for reports only.')+'</p></div>'
+}
+function setup(){modal(settings,storageNote()+field(eventName,"eventEdit",db.event)+field('摊位名|サークル名|Booth name','bn',db.name)+field(fx,'fr',db.rate,'number',.0001,.0001)+'<small>'+t('请勿使用无痕模式。恢复会建立独立副本，导出后请确认文件已保存。|復元時は別のコピーを作成します。|Restores create separate copies.')+'</small><div class="cols">'+b(exportAll,'backup()')+b('恢复 JSON|復元 JSON|Restore JSON','document.getElementById(\'restore\').click()')+'</div><input id="restore" type=file hidden accept=".json" onchange="restoreFile(this.files[0])">'+b(copies,'snapshots()')+b('下载离线版 HTML|オフライン版 HTML|Offline copy HTML','offline()')+b('新建空白摊位|新規作成|New empty booth','fresh()','soft','plus')+b('新建演示摊位|デモ追加|New demo','replaceDB(demo())','ghost'),async()=>{if(await apply({...db,event:val("eventEdit"),name:val('bn'),rate:+val('fr')})){$('dlg').close();render()}})}
+function fresh(){modal('新建摊位|新規作成|New booth',field(eventName,'en','')+field('摊位名|サークル名|Booth name','bn','')+'<select id="bu"><option>JPY</option><option>CNY</option></select>'+b('备份当前摊位|バックアップ|Back up current booth','backup()'),()=>replaceDB({...blank(),event:val('en'),name:val('bn'),unit:val('bu')}))}
+async function replaceDB(d){if(!allowMove())return;d.event=d.event||t('演示展会|デモイベント|Demo event');if(await apply(d,{create:true})){$('dlg').close();go(0)}}
+function validateEvent(d){let valid=x=>Number.isFinite(x)&&x>=0,id=x=>Number.isSafeInteger(x)&&x>=0,pok=p=>id(p.id)&&id(p.cat)&&p.cat>0&&typeof p.name=='string'&&typeof p.owner=='string'&&valid(p.price)&&valid(p.cost)&&id(p.stock)&&Number.isInteger(p.art)&&(!p.img||/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(p.img))
+if((d.event!=null&&typeof d.event!=='string')||!['JPY','CNY'].includes(d.unit)||typeof d.name!='string'||!valid(d.rate)||!d.rate||!validCats(d)||!d.items.every(p=>pok(p)&&validParts(d,p))||new Set(d.items.map(p=>p.id)).size!=d.items.length||!d.orders.every(o=>valid(o.time)&&valid(o.total)&&valid(o.paid)&&o.items.every(p=>pok(p)&&validParts(d,p)&&id(p.q)&&d.items.some(a=>a.id==p.id))))throw Error()}
+async function restoreFile(f){if(!f)return;try{const d=JSON.parse(await f.text()),all=d.format==="CirclePort-5"?d.events:[d];if(!Array.isArray(all)||!all.length)throw Error();all.forEach(validateEvent);await importEvents(all)}catch{alert(t('备份文件无效|無効なファイル|Invalid backup'))}}
+let engine,rev=0,active='',records=[],points=[],busy=false,readFailed=false
+const uid=()=>Date.now()+'-'+Math.random().toString(36).slice(2)
+const when=x=>new Date(x).toLocaleString(['zh-CN','ja-JP','en-US'][L])
+const eventsText='展会管理|イベント管理|Events',newEvent='新建展会|イベント追加|New event',eventName='展会名称|イベント名|Event name',nowText='当前|現在|Active',copies='本机恢复点|復元ポイント|Local snapshots',exportAll='备份全部展会 JSON|全イベント保存 JSON|Backup all JSON'
+function summary(d,id){return {id,name:d.name,event:d.event,unit:d.unit,demo:!!d.demo,n:d.orders.filter(o=>!o.void).length,at:d.savedAt||Date.now()}}
+function read(id){return new Promise((resolve,reject)=>{const r=engine.transaction('data').objectStore('data').get(id);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function showMeta(m){rev=m.rev;active=m.active;records=m.records;points=m.points}
+async function start(){
+ try{
+ try{L=Number(localStorage.getItem(key+'lang'))||0}catch{}
+ engine=await new Promise((resolve,reject)=>{const r=indexedDB.open('CirclePort-local',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
+ engine.onversionchange=()=>engine.close()
+ const m=await read('meta')
+ if(m){showMeta(m);db=await read(active);if(!db)throw Error()}
+ else{
+ const old=localStorage.getItem(key)
+ db=old?JSON.parse(old):demo()
+ db.event=db.event||t(db.demo?'演示展会|デモイベント|Demo event':'首次展会|初回イベント|First event')
+ if(!await apply(db,{create:true}))throw Error()
+ }
+ render()
+ }catch(e){readFailed=true;$('app').innerHTML='<div class="panel stack">'+t('本机数据库无法打开。请确认浏览器允许存储，关闭其他标签页后重试。旧数据未清除。|データベースを開けません。保存設定を確認して再読み込みしてください。|Cannot open local storage. Allow storage and reload. Previous records were not erased.')+b('重试|再読み込み|Reload','location.reload()')+'</div>'}
+}
+async function apply(next,opt={}){
+ if(busy)return false
+ busy=true
+ try{
+ const time=Date.now(),id=opt.switchTo||(opt.create?uid():active)
+ const saved=opt.switchTo?next:{...next,savedAt:time}
+ let m={rev:rev+1,active:id,records:records.slice(),points:points.slice()}
+ const writes=[],drops=[]
+ if(!opt.switchTo){
+ const all=opt.imports||[saved]
+ all.forEach((d,i)=>{const target=i?uid():id;const data=i?{...d,savedAt:time}:saved
+ writes.push([target,data]);m.records=m.records.filter(r=>r.id!==target);m.records.unshift(summary(data,target))})
+ }
+ const recent=points.find(x=>x.source===active)
+ if(active&&!db.demo&&(opt.create||opt.switchTo||(!recent||time-recent.at>=86400000)&&db.orders.length>0)){
+ const pid='point-'+uid()
+ writes.push([pid,db]);m.points.unshift({...summary(db,pid),source:active,at:time})
+ drops.push(...m.points.splice(8).map(p=>p.id))
+ }
+ let conflict=false
+ await new Promise((resolve,reject)=>{
+ const tx=engine.transaction('data','readwrite'),st=tx.objectStore('data'),req=st.get('meta')
+ tx.oncomplete=resolve;tx.onabort=()=>reject(new Error(conflict?'stale':'storage'))
+ req.onsuccess=()=>{
+ if((req.result?.rev||0)!==rev){conflict=true;tx.abort();return}
+ try{for(const [k,v] of writes)st.put(v,k);for(const k of drops)st.delete(k);st.put(m,'meta')}catch{tx.abort()}
+ }
+ })
+ showMeta(m);db=saved;return true
+ }catch(e){alert(t(e.message==='stale'?'其他标签页已更新，请刷新。本次未保存。|別タブで更新されました。再読み込みしてください。|Another tab saved changes. Reload first.':'保存失败，请备份并检查可用空间。|保存失敗。空き容量を確認してください。|Save failed. Back up and check storage.'));return false}
+ finally{busy=false}
+}
+function eventBar(){
+ let due=needsBackup()
+ return '<div class="eventbar">'+b(esc(db.event).replaceAll('|','｜')+' ▾','eventsDialog()','soft')+'<div class="flex">'+(due?b('请备份|要保存|Back up','backup()','warn'):'')+b(eventsText,'eventsDialog()','ghost')+'</div></div>'
+}
+function needsBackup(){let last=0;try{last=Number(localStorage.getItem(key+'export')||0)}catch{}return records.some(r=>!r.demo&&r.at>last)}
+function eventsDialog(){
+ const lines=records.map((r,i)=>row('<div><b>'+esc(r.event)+'</b><p class="muted">'+esc(r.name)+' · '+esc(r.unit)+' · '+t(tabs[2])+' '+r.n+'</p><small>'+when(r.at)+'</small></div>',r.id===active?'<span class="count">'+t(nowText)+'</span>':b('切换|切替|Open','openEvent('+i+')','soft'),'item')).join('')
+ modal(eventsText,b(newEvent,'makeEvent()','primary','plus')+'<div>'+lines+'</div>'+b(exportAll,'backup()','soft')+b(copies+'','snapshots()')+'<small>'+t('各展会库存和账本独立，切换前请结清购物车。|在庫と履歴はイベントごとに独立しています。|Stock and sales are separate per event. Finish the cart before switching.')+'</small>')
+}
+function allowMove(){if(!count())return true;alert(t('请先结账或清空购物车|先に会計するかカートを空にしてください|Check out or clear the cart first'));return false}
+async function openEvent(i){
+ if(!allowMove())return
+ const r=records[i],d=await read(r.id)
+ if(d&&await apply(d,{switchTo:r.id})){$('dlg').close();go(0)}
+}
+function makeEvent(){
+ if(!allowMove())return
+ modal(newEvent,field(eventName,'ename','')+'<label>'+t('商品与库存|商品と在庫|Catalog & stock')+'<select id="carry"><option value="keep">'+t('复制当前商品和余量|商品と残数をコピー|Copy stock and products')+'</option><option value="zero">'+t('复制商品，库存归零|商品をコピー・在庫ゼロ|Copy products, zero stock')+'</option><option value="empty">'+t('从空白开始|空の状態で開始|Empty catalog')+'</option></select></label><small>'+t('沿用当前摊位和币种。新展会订单从零开始，旧展会不变。|サークルと通貨を引き継ぎます。履歴はコピーしません。|Same booth and currency. Orders start empty. Previous events remain intact.')+'</small>',async()=>{
+ const d=structuredClone(db);d.event=val('ename');d.orders=[];d.demo=false
+ if(val('carry')==='zero')d.items.forEach(p=>p.stock=0)
+ if(val('carry')==='empty')d.items=[]
+ if(await apply(d,{create:true})){$('dlg').close();go(0)}
+ },newEvent)
+ if(db.demo)$('carry').value='empty'
+}
+function snapshots(){
+ modal(copies,'<small>'+t('切换展会前、或已有订单时距上次快照满一天后的首次修改前自动保存。仅保留最近 8 份非演示快照，恢复为独立副本。清理浏览器也会删除快照。|切替前または注文があり前回から24時間経過後の変更前に保存。デモ以外の直近8件を保持し、コピーとして復元します。|Snapshots before switching or editing after 24h with orders. Last 8 non-demo copies only. Clearing browser data deletes them.')+'</small>'+(points.map((r,i)=>row('<div><b>'+esc(r.event)+'</b><p>'+when(r.at)+'</p><small>'+t(tabs[2])+' '+r.n+'</small></div>',b('恢复副本|複製|Restore copy','recover('+i+')','soft'),'item')).join('')||'<small>'+t(empty)+'</small>'))
+}
+async function recover(i){if(!allowMove())return;const d=await read(points[i].id);if(d)await importEvents([d])}
+async function importEvents(all){
+ if(!allowMove()||!confirm(t('恢复为新展会副本，当前数据保留。数量|コピーとして復元します。件数|Restore as new copies. Count')+' · '+all.length+' ?'))return
+ const a=all.map(x=>({...x,event:(x.event||x.name).slice(0,42)+t(' (恢复)| (復元)| (copy)')}))
+ if(await apply(a[0],{create:true,imports:a})){$('dlg').close();go(0)}
+}
+async function backup(){
+ try{
+ const ids=[active,...records.map(r=>r.id).filter(id=>id!==active)]
+ const data=await Promise.all(ids.map(read)),m=await read('meta')
+ if(m.rev!==rev||data.some(x=>!x))throw Error()
+ download('.json',JSON.stringify({format:'CirclePort-5',events:data}),'application/json')
+ try{localStorage.setItem(key+'export',Date.now())}catch{}
+ render();toast('请确认下载已完成|ダウンロードをご確認ください|Check your downloads')
+ }catch{alert(t('备份失败，请刷新后重试|再読み込みしてください|Backup failed. Reload and retry.'))}
+}
+
+start()
+</script></html>
